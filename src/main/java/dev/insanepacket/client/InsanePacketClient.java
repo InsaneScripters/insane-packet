@@ -3,6 +3,7 @@ package dev.insanepacket.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import dev.insanepacket.core.Config;
 import dev.insanepacket.core.PacketFilter;
+import java.lang.reflect.Method;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import net.fabricmc.api.ClientModInitializer;
@@ -11,9 +12,15 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.glfw.GLFW;
 import org.slf4j.Logger;
@@ -80,8 +87,32 @@ public final class InsanePacketClient implements ClientModInitializer {
 
         ClientChunkEvents.CHUNK_LOAD.register((level, chunk) -> RECORDER.onChunkLoad(level, chunk));
 
+        ScreenEvents.AFTER_INIT.register((client, screen, scaledWidth, scaledHeight) -> {
+            if (screen instanceof TitleScreen) {
+                addTitleButton(client, screen);
+            }
+        });
+
         HudElementRegistry.addLast(Identifier.fromNamespaceAndPath("insanepacket", "hud"),
                 new RecorderHud(RECORDER));
         LOGGER.info("InsanePacket initialized (sessions: {})", dir);
+    }
+
+    private static void addTitleButton(Minecraft client, Screen screen) {
+        Button button = Button.builder(Component.literal("InsanePacket"),
+                        b -> client.setScreen(new InsanePacketScreen(RECORDER, false)))
+                .bounds(screen.width - 110, 10, 100, 20).build();
+        try {
+            Method add = null;
+            try {
+                add = Screen.class.getDeclaredMethod("method_37063", GuiEventListener.class);
+            } catch (NoSuchMethodException ignored) {
+                add = Screen.class.getDeclaredMethod("addRenderableWidget", GuiEventListener.class);
+            }
+            add.setAccessible(true);
+            add.invoke(screen, button);
+        } catch (Throwable t) {
+            LOGGER.warn("InsanePacket: could not add title screen button", t);
+        }
     }
 }
