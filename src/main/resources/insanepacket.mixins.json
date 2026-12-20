@@ -3,7 +3,10 @@
   "package": "dev.insanepacket.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [],
-  "client": [],
+  "client": [
+    "ConnectionSendMixin",
+    "ConnectionReceiveMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }
