@@ -5,8 +5,13 @@
   "name": "InsanePacket",
   "description": "Client-side packet recorder. Captures player state, chunks and ALL network traffic (S2C+C2S, deep NBT). Auto-record on join can be toggled from the title screen; in-game press I to open the menu.",
   "authors": [
-    "YADAV"
+    "SirYadav"
   ],
+  "contact": {
+    "homepage": "https://github.com/InsaneScripters/insane-packet",
+    "sources": "https://github.com/InsaneScripters/insane-packet",
+    "issues": "https://github.com/InsaneScripters/insane-packet/issues"
+  },
   "license": "MIT",
   "environment": "client",
   "entrypoints": {
