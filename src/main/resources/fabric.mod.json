@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "insanepacket",
+  "version": "${version}",
+  "name": "InsanePacket",
+  "description": "Client-side packet recorder. Captures player state, chunks and ALL network traffic (S2C+C2S, deep NBT). Auto-record on join can be toggled from the title screen; in-game press I to open the menu.",
+  "authors": [
+    "YADAV"
+  ],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.insanepacket.client.InsanePacketClient"
+    ]
+  },
+  "mixins": [
+    "insanepacket.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": "${loader}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft}"
+  }
+}
