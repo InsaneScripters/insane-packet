@@ -102,7 +102,7 @@ Recordings contain detailed information about the servers you play on, including
 Requires the JDK matching the target Minecraft version (see the table above). The active version is set in `stonecutter.gradle.kts`.
 
 ```bash
-git clone https://github.com/YumeeKunn/insane-packet.git
+git clone https://github.com/InsaneScripters/insane-packet.git
 cd insane-packet
 ./gradlew build
 ```
